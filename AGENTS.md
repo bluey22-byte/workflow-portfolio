@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep the portfolio’s shared visual treatment in `src/styles.css` and use semantic tokens; this makes theme changes consistent without changing its content or interactions.
+- Keep the hero photo and its four-step workflow dialog together in `WorkflowTrigger`, using the shared dialog primitives; this preserves focus management and interaction when the layout changes.

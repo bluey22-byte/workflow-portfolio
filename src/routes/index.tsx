@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import portrait from "@/assets/nikki_portrait.jpg.asset.json";
+import { WorkflowTrigger } from "@/components/workflow-trigger";
 import zapierFormsLeads from "@/assets/zapier_forms_leads.png.asset.json";
 import zapierLeadEnrichment from "@/assets/zapier_lead_enrichment.png.asset.json";
 import zapierAsanaFollowup from "@/assets/zapier_asana_followup.png.asset.json";
@@ -442,16 +442,8 @@ function Index() {
               </div>
             </Reveal>
           </div>
-          <Reveal delay={300} className="portrait-orbit relative mx-auto aspect-square w-full max-w-md">
-            <div className="orbit-ring absolute inset-6 rounded-full" />
-            <div className="portrait-frame absolute inset-16 overflow-hidden rounded-full bg-card p-1.5">
-              <img src={portrait.url} alt="Nikki B. Bassit" width={960} height={958} className="h-full w-full rounded-full object-cover object-[50%_35%]" />
-            </div>
-            {[["Zapier", "left-0 top-10"], ["n8n", "right-0 top-24"], ["Make", "bottom-24 left-0"], ["GoHighLevel", "bottom-6 right-6"], ["Claude", "top-0 right-16"]].map(([t, pos], i) => (
-              <span key={t} className={`orbit-label floaty absolute ${pos} rounded-full border border-border bg-card px-4 py-2 text-sm font-medium`} style={{ animationDelay: `${i * 0.7}s` }}>
-                <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary" />{t}
-              </span>
-            ))}
+          <Reveal delay={300} className="hero-photo-column w-full">
+            <WorkflowTrigger onRipple={ripple} />
           </Reveal>
         </div>
       </section>
@@ -476,7 +468,7 @@ function Index() {
       {/* Services */}
       <section id="services" className="bg-card/40 py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <Heading kicker="What I do" title="Services" />
+          <Heading kicker="Node 01 / Services" title="Services" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (
               <Reveal key={s.t} delay={i * 80}>
