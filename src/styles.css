@@ -75,23 +75,23 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.985 0.006 165);
-  --foreground: oklch(0.21 0.018 240);
-  --card: oklch(1 0 0);
+  --background: oklch(0.16 0.018 240);
+  --foreground: oklch(0.96 0.006 165);
+  --card: oklch(0.22 0.018 240);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.53 0.12 166);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0.012 165);
+  --primary: oklch(0.77 0.14 166);
+  --primary-foreground: oklch(0.16 0.018 240);
+  --secondary: oklch(0.27 0.022 165);
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
-  --muted-foreground: oklch(0.47 0.022 240);
-  --accent: oklch(0.94 0.035 166);
+  --muted-foreground: oklch(0.78 0.012 240);
+  --accent: oklch(0.3 0.035 166);
   --accent-foreground: var(--primary);
   --destructive: oklch(0.6 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.012 165);
+  --border: oklch(0.65 0.022 165 / 28%);
   --input: var(--border);
   --ring: var(--primary);
   --dot-grid: oklch(0.81 0.025 166 / 50%);
@@ -122,7 +122,10 @@ body { font-family: var(--font-sans); }
 .floaty { animation: floaty 4s ease-in-out infinite; }
 
 /* A connected-workflow visual language, shared across the existing portfolio. */
-.portfolio-site { line-height: 1.7; }
+.portfolio-site { position: relative; isolation: isolate; line-height: 1.7; }
+.network-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--background); }
+.network-backdrop img { width: 100%; height: 100%; object-fit: cover; }
+.network-backdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--background) 42%, transparent); }
 .portfolio-site * { letter-spacing: 0; }
 .portfolio-site header { border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--background) 94%, transparent); }
 .site-navigation { max-width: 1120px; }
@@ -133,7 +136,7 @@ body { font-family: var(--font-sans); }
 .portfolio-cta { box-shadow: none; transition: transform .2s, background .2s, box-shadow .2s; }
 .portfolio-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
 .site-navigation .portfolio-cta { background: var(--foreground); color: var(--card); padding: 9px 18px; font-size: 12px; }
-.home-section { padding-bottom: 48px; background-image: radial-gradient(var(--dot-grid) .7px, transparent .7px); background-size: 22px 22px; }
+.home-section { padding-bottom: 48px; background: transparent; }
 .home-grid { min-height: 570px; max-width: 1120px; }
 .hero-name { font-size: 46px; line-height: 1.16; }
 .hero-role { font-size: 18px; line-height: 1.6; }
@@ -165,7 +168,7 @@ body { font-family: var(--font-sans); }
 .workflow-step-icon { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--primary); }
 .workflow-step-check { margin-left: auto; flex-shrink: 0; opacity: 0; }
 .workflow-popup-steps li[data-active="true"] .workflow-step-check { opacity: 1; }
-.portfolio-site section:not(#home) { position: relative; padding-top: 108px; padding-bottom: 72px; background: var(--background); scroll-margin-top: 60px; }
+.portfolio-site section:not(#home) { position: relative; padding-top: 108px; padding-bottom: 72px; background: transparent; scroll-margin-top: 60px; }
 .portfolio-site section:not(#home)::before { content: ""; position: absolute; top: 0; left: calc(50% - 1px); height: 64px; border-left: 1px dashed color-mix(in oklab, var(--primary) 45%, transparent); }
 .portfolio-site section:not(#home)::after { content: ""; position: absolute; top: 56px; left: calc(50% - 4px); height: 8px; width: 8px; border-radius: 50%; border: 2px solid var(--primary); background: var(--background); }
 .section-heading > p, #about .reveal > p:first-child.text-primary { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 400; text-transform: none; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; background: var(--card); }
