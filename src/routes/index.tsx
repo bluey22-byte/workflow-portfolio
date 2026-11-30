@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import portrait from "@/assets/nikki_portrait.jpg.asset.json";
 import zapierFormsLeads from "@/assets/zapier_forms_leads.png.asset.json";
 import zapierLeadEnrichment from "@/assets/zapier_lead_enrichment.png.asset.json";
@@ -18,6 +19,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Nikki Bassit — Operations VA & Workflow Automation Specialist" },
       { name: "description", content: "Operations support and no-code automation with Zapier, Make, n8n and GoHighLevel." },
+      { property: "og:title", content: "Nikki Bassit — Operations VA & Workflow Automation Specialist" },
+      { property: "og:description", content: "Explore Nikki’s services, experience, automation samples and client testimonials." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -43,10 +48,9 @@ function ripple(e: MouseEvent<HTMLElement>) {
 
 function Btn({ children, href, outline }: { children: ReactNode; href: string; outline?: boolean }) {
   return (
-    <a href={href} onClick={ripple}
-      className={`relative inline-flex items-center gap-2 overflow-hidden rounded-md px-6 py-3 text-sm font-semibold transition-all duration-300 active:scale-95 ${outline ? "border border-muted-foreground/40 text-foreground hover:border-primary hover:text-primary" : "bg-primary text-primary-foreground hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_var(--primary)]"}`}>
-      {children}
-    </a>
+    <Button asChild variant={outline ? "outline" : "default"} className="portfolio-cta h-auto rounded-full px-6 py-3 text-sm font-semibold">
+      <a href={href} onClick={ripple}>{children}</a>
+    </Button>
   );
 }
 
@@ -56,7 +60,7 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
 
 function Heading({ kicker, title }: { kicker: string; title: string }) {
   return (
-    <Reveal className="mb-12 text-center">
+    <Reveal className="section-heading mb-12 text-center">
       <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">{kicker}</p>
       <h2 className="mt-3 text-3xl font-bold md:text-4xl">{title}</h2>
     </Reveal>
@@ -251,7 +255,7 @@ function GhlFunnelMock() {
 
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      <div className="rounded-xl border border-border bg-background/60 p-5">
+      <div className="rounded-lg border border-border bg-background/60 p-5">
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">Step 1 · Lead capture</p>
         <h4 className="mt-2 text-base font-semibold">Get Your Free Ops Audit</h4>
         <div className="mt-4 space-y-2.5">
@@ -267,7 +271,7 @@ function GhlFunnelMock() {
         </p>
       </div>
       <div className="space-y-5">
-        <div className="rounded-xl border border-border bg-background/60 p-5">
+        <div className="rounded-lg border border-border bg-background/60 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">Step 2 · Pipeline stages</p>
           <div className="mt-3 space-y-2">
             {stages.map(([s, w]) => (
@@ -280,7 +284,7 @@ function GhlFunnelMock() {
             ))}
           </div>
         </div>
-        <div className="rounded-xl border border-border bg-background/60 p-5">
+        <div className="rounded-lg border border-border bg-background/60 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">Step 3 · Automated follow-up</p>
           <ol className="mt-3 space-y-2.5">
             {seq.map(([d, t]) => (
@@ -321,7 +325,7 @@ function Lightbox({ work, onClose }: { work: Work; onClose: () => void }) {
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-border bg-background/60">
+        <div className="overflow-hidden rounded-lg border border-border bg-background/60">
           {work.img ? (
             <img src={work.img} alt={`${work.title} — full workflow diagram`} className="max-h-[58vh] w-full object-contain" />
           ) : (
@@ -383,11 +387,11 @@ function Index() {
   const shown = filter === "All" ? works : works.filter((w) => w.tool === filter);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div className="portfolio-site min-h-screen overflow-x-hidden bg-background text-foreground">
       <div className="fixed left-0 top-0 z-[60] h-0.5 bg-primary transition-[width]" style={{ width: `${progress}%` }} />
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/85 py-3 shadow-lg backdrop-blur-md" : "py-5"}`}>
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6">
-          <a href="#home" className="text-xl font-extrabold tracking-tight">
+        <div className="site-navigation mx-auto flex max-w-6xl items-center justify-between px-6">
+          <a href="#home" className="name-logo text-xl font-extrabold">
             Nikki<span className="text-primary">.</span>Bassit
           </a>
           <nav className="hidden gap-8 md:flex">
@@ -396,7 +400,7 @@ function Index() {
             ))}
           </nav>
           <div className="hidden md:block"><Btn href="#contact">Hire Me</Btn></div>
-          <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
+          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
         </div>
         {open && (
           <div className="flex flex-col gap-4 bg-background px-6 py-4 md:hidden">
@@ -406,14 +410,13 @@ function Index() {
       </header>
 
       {/* Home */}
-      <section id="home" className="relative flex min-h-screen items-center pt-24">
-        <div className="pointer-events-none absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-primary/10 blur-3xl" />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
+      <section id="home" className="home-section relative pt-24">
+        <div className="home-grid mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
           <div>
             <Reveal><p className="text-lg text-muted-foreground">Hi, I'm</p></Reveal>
-            <Reveal delay={100}><p className="mt-1 text-2xl font-semibold">Nikki B. Bassit</p></Reveal>
+            <Reveal delay={100}><h1 className="hero-name mt-1 font-bold text-primary">Nikki B. Bassit</h1></Reveal>
             <Reveal delay={200}>
-              <h1 className="mt-4 text-4xl font-extrabold leading-tight text-primary md:text-5xl">Operations VA & Workflow Automation Specialist</h1>
+              <p className="hero-role mt-4 font-semibold text-foreground">Operations VA & Workflow Automation Specialist</p>
             </Reveal>
             <Reveal delay={300}>
               <p className="mt-5 max-w-lg text-muted-foreground">I streamline daily business operations and build no-code automations with Zapier, Make, n8n and GoHighLevel — powered by AI like Claude — so you can stop doing busywork and focus on growth.</p>
@@ -432,20 +435,20 @@ function Index() {
               </div>
             </Reveal>
             <Reveal delay={600}>
-              <div className="mt-10 grid max-w-md grid-cols-3 divide-x divide-border rounded-lg bg-card p-5">
+              <div className="hero-stats mt-8 grid max-w-md grid-cols-3 divide-x divide-border py-4">
                 {[["2+", "Roles"], ["15+", "Tools"], ["100%", "Data Accuracy"]].map(([n, l]) => (
                   <div key={l} className="px-3 first:pl-0"><p className="text-xl font-bold text-primary">{n}</p><p className="text-xs font-medium">{l}</p></div>
                 ))}
               </div>
             </Reveal>
           </div>
-          <Reveal delay={300} className="relative mx-auto aspect-square w-full max-w-md">
-            <div className="absolute inset-6 rounded-full bg-card" />
-            <div className="absolute inset-16 overflow-hidden rounded-full bg-gradient-to-br from-primary to-primary/40 p-1.5 shadow-[0_30px_80px_-20px_var(--primary)]">
+          <Reveal delay={300} className="portrait-orbit relative mx-auto aspect-square w-full max-w-md">
+            <div className="orbit-ring absolute inset-6 rounded-full" />
+            <div className="portrait-frame absolute inset-16 overflow-hidden rounded-full bg-card p-1.5">
               <img src={portrait.url} alt="Nikki B. Bassit" width={960} height={958} className="h-full w-full rounded-full object-cover object-[50%_35%]" />
             </div>
             {[["Zapier", "left-0 top-10"], ["n8n", "right-0 top-24"], ["Make", "bottom-24 left-0"], ["GoHighLevel", "bottom-6 right-6"], ["Claude", "top-0 right-16"]].map(([t, pos], i) => (
-              <span key={t} className={`floaty absolute ${pos} rounded-full border border-border bg-card px-4 py-2 text-sm font-medium shadow-lg`} style={{ animationDelay: `${i * 0.7}s` }}>
+              <span key={t} className={`orbit-label floaty absolute ${pos} rounded-full border border-border bg-card px-4 py-2 text-sm font-medium`} style={{ animationDelay: `${i * 0.7}s` }}>
                 <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary" />{t}
               </span>
             ))}
@@ -477,7 +480,7 @@ function Index() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (
               <Reveal key={s.t} delay={i * 80}>
-                <div onClick={ripple} className="group relative h-full cursor-pointer overflow-hidden rounded-xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-2 hover:border-primary/60">
+                <div onClick={ripple} className="group relative h-full cursor-pointer overflow-hidden rounded-lg border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-2 hover:border-primary/60">
                   <div className="mb-5 grid h-12 w-12 place-items-center rounded-lg bg-primary/15 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><s.icon className="h-6 w-6" /></div>
                   <h3 className="text-lg font-semibold">{s.t}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
@@ -496,7 +499,7 @@ function Index() {
             {experience.map((e, i) => (
               <Reveal key={e.role} delay={i * 120} className="relative mb-12 last:mb-0">
                 <span className="absolute -left-[42px] top-1 grid h-5 w-5 place-items-center rounded-full bg-primary"><span className="h-2 w-2 rounded-full bg-background" /></span>
-                <div className="rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/60">
+                <div className="experience-node rounded-lg border border-border bg-card p-6 transition-all hover:border-primary/60">
                   <div className="flex items-center gap-2 text-primary"><Briefcase className="h-4 w-4" /><span className="text-sm font-medium">{e.org}</span></div>
                   <h3 className="mt-2 text-xl font-semibold">{e.role}</h3>
                   <ul className="mt-4 space-y-2">
@@ -524,18 +527,18 @@ function Index() {
           </p>
           <div className="mb-10 flex flex-wrap justify-center gap-2">
             {filters.map((t) => (
-              <button key={t} onClick={(e) => { ripple(e); setFilter(t); }}
+              <Button variant="outline" key={t} onClick={(e) => { ripple(e); setFilter(t); }} aria-pressed={filter === t}
                 className={`relative overflow-hidden rounded-full border px-4 py-1.5 text-sm transition-all ${filter === t ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"}`}>
                 {t}
-              </button>
+              </Button>
             ))}
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((w, i) => (
               <Reveal key={w.title} delay={i * 70}>
                 <button onClick={(e) => { ripple(e); setLightbox(w); }}
-                  className="group relative h-full w-full cursor-pointer overflow-hidden rounded-xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-2 hover:border-primary/60">
-                  <div className="relative grid h-44 place-items-center overflow-hidden bg-gradient-to-br from-primary/25 to-secondary">
+                  className="group relative h-full w-full cursor-pointer overflow-hidden rounded-lg border border-border bg-card text-left transition-all duration-300 hover:-translate-y-2 hover:border-primary/60">
+                  <div className="relative grid h-44 place-items-center overflow-hidden bg-secondary">
                     {w.img ? (
                       <img src={w.img} alt={`${w.title} workflow diagram`} loading="lazy"
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
@@ -556,7 +559,7 @@ function Index() {
             ))}
           </div>
           <Reveal className="mt-10">
-            <div className="flex flex-col items-center gap-4 rounded-xl border border-primary/30 bg-primary/5 px-6 py-6 text-center sm:flex-row sm:text-left">
+            <div className="flex flex-col items-center gap-4 rounded-lg border border-primary/30 bg-primary/5 px-6 py-6 text-center sm:flex-row sm:text-left">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
                 <Sparkles className="h-5 w-5" />
               </span>
@@ -584,7 +587,7 @@ function Index() {
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {testimonials.map((t, i) => (
               <Reveal key={i} delay={i * 120}>
-                <figure className="h-full rounded-xl border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/60">
+                <figure className="h-full rounded-lg border border-border bg-card p-7 transition-all hover:-translate-y-1 hover:border-primary/60">
                   <Quote className="h-8 w-8 text-primary" />
                   <blockquote className="mt-4 text-sm leading-relaxed text-muted-foreground">"{t.q}"</blockquote>
                   <figcaption className="mt-6"><p className="font-semibold">{t.n}</p><p className="text-xs text-primary">{t.r}</p></figcaption>
@@ -608,7 +611,7 @@ function Index() {
             ].map(([I, l, v, h]) => {
               const Icon = I as typeof Phone;
               return (
-                <a key={l as string} href={h as string} className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-all hover:translate-x-1 hover:border-primary/60">
+                <a key={l as string} href={h as string} className="flex items-center gap-4 rounded-lg border border-border bg-card p-4 transition-all hover:translate-x-1 hover:border-primary/60">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary"><Icon className="h-5 w-5" /></span>
                   <span className="min-w-0"><span className="block text-xs text-muted-foreground">{l as string}</span><span className="block truncate text-sm font-medium">{v as string}</span></span>
                 </a>
