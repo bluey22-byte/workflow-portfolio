@@ -75,9 +75,9 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.16 0.018 240);
+  --background: oklch(0.12 0.004 240);
   --foreground: oklch(0.96 0.006 165);
-  --card: oklch(0.22 0.018 240);
+  --card: oklch(0.17 0.006 240);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -123,9 +123,7 @@ body { font-family: var(--font-sans); }
 
 /* A connected-workflow visual language, shared across the existing portfolio. */
 .portfolio-site { position: relative; isolation: isolate; line-height: 1.7; }
-.network-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--background); }
-.network-backdrop img { width: 100%; height: 100%; object-fit: cover; }
-.network-backdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in oklab, var(--background) 42%, transparent); }
+.glitch-backdrop { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; background: oklch(0 0 0); }
 .portfolio-site * { letter-spacing: 0; }
 .portfolio-site header { border-bottom: 1px solid var(--border); background: color-mix(in oklab, var(--background) 94%, transparent); }
 .site-navigation { max-width: 1120px; }
