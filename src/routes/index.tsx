@@ -414,12 +414,9 @@ function Index() {
       {/* Home */}
       <section id="home" className="home-section relative pt-24">
         <div className="home-grid mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
-          <Reveal delay={300} className="hero-photo-column w-full">
-            <WorkflowTrigger onRipple={ripple} />
-          </Reveal>
-          <div className="hero-intro">
+          <div>
             <Reveal><p className="text-lg text-muted-foreground">Hi, I'm</p></Reveal>
-            <Reveal delay={100}><h1 className="hero-name mt-1 font-bold text-primary">Nikki Bassit</h1></Reveal>
+            <Reveal delay={100}><h1 className="hero-name mt-1 font-bold text-primary">Nikki B. Bassit</h1></Reveal>
             <Reveal delay={200}>
               <p className="hero-role mt-4 font-semibold text-foreground">Operations VA & Workflow Automation Specialist</p>
             </Reveal>
@@ -447,6 +444,9 @@ function Index() {
               </div>
             </Reveal>
           </div>
+          <Reveal delay={300} className="hero-photo-column w-full">
+            <WorkflowTrigger onRipple={ripple} />
+          </Reveal>
         </div>
       </section>
 
