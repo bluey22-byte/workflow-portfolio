@@ -413,10 +413,12 @@ function Index() {
 
       {/* Home */}
       <section id="home" className="home-section relative pt-24">
+        <div className="hero-heading mx-auto max-w-6xl px-6 text-center">
+          <Reveal><p className="text-lg text-muted-foreground">Hi, I'm</p></Reveal>
+          <Reveal delay={100}><h1 className="hero-name mt-2 font-bold text-primary">Nikki B. Bassit</h1></Reveal>
+        </div>
         <div className="home-grid mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
           <div>
-            <Reveal><p className="text-lg text-muted-foreground">Hi, I'm</p></Reveal>
-            <Reveal delay={100}><h1 className="hero-name mt-1 font-bold text-primary">Nikki B. Bassit</h1></Reveal>
             <Reveal delay={200}>
               <p className="hero-role mt-4 font-semibold text-foreground">Operations VA & Workflow Automation Specialist</p>
             </Reveal>

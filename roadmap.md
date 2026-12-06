@@ -1,5 +1,5 @@
-# Photo trigger update
-- [x] Use the reference website’s photo.
-- [x] Add the larger hero photo trigger, animated rings, badge, ripple, and four-step popup.
-- [x] Align the Services header without a photo or empty column.
-- [x] Verify desktop, mobile, and popup interactions.
+# Hero and background update
+- [x] Center and enlarge the name above the hero’s two-column content.
+- [x] Remove glitch bars and air trails; retain a cursor-reactive grid.
+- [x] Replace the circular photo with an automatic, draggable 3D workflow cube.
+- [x] Verify cube rotation, drag/arrows, workflow popup, mobile layout, and reduced motion.
