@@ -134,8 +134,13 @@ body { font-family: var(--font-sans); }
 .portfolio-cta { box-shadow: none; transition: transform .2s, background .2s, box-shadow .2s; }
 .portfolio-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
 .site-navigation .portfolio-cta { background: var(--foreground); color: var(--card); padding: 9px 18px; font-size: 12px; }
-.home-section { padding-bottom: 48px; background: transparent; }
-.hero-heading { padding-top: 28px; }
+.home-section { padding-bottom: 48px; background: var(--background); isolation: isolate; overflow: hidden; }
+.hero-photo-background { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.hero-photo-background img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; filter: grayscale(1) contrast(1.16) brightness(.74); animation: hero-photo-settle 12s cubic-bezier(.2,.7,.2,1) both; }
+.hero-photo-background::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 48%, color-mix(in oklab, var(--primary) 52%, transparent), transparent 48%), linear-gradient(115deg, transparent 28%, color-mix(in oklab, var(--primary) 18%, transparent) 68%, transparent); mix-blend-mode: color; }
+.hero-photo-background::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 24% 54%, color-mix(in oklab, var(--background) 88%, transparent), transparent 62%), radial-gradient(ellipse at 50% 12%, color-mix(in oklab, var(--background) 68%, transparent), transparent 58%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 84%, transparent) 0%, color-mix(in oklab, var(--background) 66%, transparent) 45%, color-mix(in oklab, var(--background) 94%, transparent) 100%); }
+@keyframes hero-photo-settle { from { transform: translateX(-5%) scale(1.155); } to { transform: translateX(-5%) scale(1.1); } }
+.hero-heading { position: relative; padding-top: 28px; }
 .home-grid { min-height: 0; max-width: 1120px; padding-top: 42px; }
 .hero-name { font-size: clamp(4.5rem, 7.4vw, 5.25rem); line-height: 1.02; text-wrap: balance; }
 .hero-role { font-size: 18px; line-height: 1.6; }
@@ -217,6 +222,8 @@ body { font-family: var(--font-sans); }
 }
 @media (max-width: 767px) {
   .home-section { padding-top: 105px; }
+  .hero-photo-background img { object-position: 50% 42%; animation: none; transform: none; }
+  .hero-photo-background::after { background: radial-gradient(ellipse at 50% 18%, color-mix(in oklab, var(--background) 72%, transparent), transparent 64%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 78%, transparent) 0%, color-mix(in oklab, var(--background) 70%, transparent) 45%, color-mix(in oklab, var(--background) 95%, transparent) 100%); }
   .hero-heading { padding-top: 16px; }
   .home-grid { gap: 24px; padding-top: 32px; }
   .hero-name { font-size: clamp(2.6rem, 11vw, 3.4rem); }
@@ -236,5 +243,6 @@ body { font-family: var(--font-sans); }
   .reveal { opacity: 1; transform: none; transition: none; }
   .floaty, .ripple { animation: none; }
   .workflow-cube { transition: none; }
+  .hero-photo-background img { animation: none; transform: none; }
   .portfolio-site * { transition-duration: 0s; }
 }

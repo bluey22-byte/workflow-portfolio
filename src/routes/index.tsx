@@ -3,6 +3,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { WorkflowTrigger } from "@/components/workflow-trigger";
 import { GlitchBackground } from "@/components/glitch-background";
+import heroBackground from "@/assets/nikki_cafe_hero.jpg.asset.json";
 import zapierFormsLeads from "@/assets/zapier_forms_leads.png.asset.json";
 import zapierLeadEnrichment from "@/assets/zapier_lead_enrichment.png.asset.json";
 import zapierAsanaFollowup from "@/assets/zapier_asana_followup.png.asset.json";
@@ -413,6 +414,9 @@ function Index() {
 
       {/* Home */}
       <section id="home" className="home-section relative pt-24">
+        <div className="hero-photo-background" aria-hidden="true">
+          <img src={heroBackground.url} alt="" fetchPriority="high" />
+        </div>
         <div className="hero-heading mx-auto max-w-6xl px-6 text-center">
           <Reveal><p className="text-lg text-muted-foreground">Hi, I'm</p></Reveal>
           <Reveal delay={100}><h1 className="hero-name mt-2 font-bold text-primary">Nikki B. Bassit</h1></Reveal>
