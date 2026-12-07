@@ -136,10 +136,10 @@ body { font-family: var(--font-sans); }
 .site-navigation .portfolio-cta { background: var(--foreground); color: var(--card); padding: 9px 18px; font-size: 12px; }
 .home-section { padding-bottom: 48px; background: var(--background); isolation: isolate; overflow: hidden; }
 .hero-photo-background { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.hero-photo-background img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; filter: grayscale(1) contrast(1.16) brightness(.74); animation: hero-photo-settle 12s cubic-bezier(.2,.7,.2,1) both; }
-.hero-photo-background::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 48%, color-mix(in oklab, var(--primary) 52%, transparent), transparent 48%), linear-gradient(115deg, transparent 28%, color-mix(in oklab, var(--primary) 18%, transparent) 68%, transparent); mix-blend-mode: color; }
-.hero-photo-background::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 24% 54%, color-mix(in oklab, var(--background) 88%, transparent), transparent 62%), radial-gradient(ellipse at 50% 12%, color-mix(in oklab, var(--background) 68%, transparent), transparent 58%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 84%, transparent) 0%, color-mix(in oklab, var(--background) 66%, transparent) 45%, color-mix(in oklab, var(--background) 94%, transparent) 100%); }
-@keyframes hero-photo-settle { from { transform: translateX(-5%) scale(1.155); } to { transform: translateX(-5%) scale(1.1); } }
+.hero-photo-background img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; filter: grayscale(1) contrast(1.14) brightness(.8); transform: translateX(9%) scale(1.24); animation: hero-photo-settle 12s cubic-bezier(.2,.7,.2,1) both; }
+.hero-photo-background::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 48%, color-mix(in oklab, var(--primary) 42%, transparent), transparent 48%), linear-gradient(115deg, transparent 28%, color-mix(in oklab, var(--primary) 16%, transparent) 68%, transparent); mix-blend-mode: color; }
+.hero-photo-background::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 24% 54%, color-mix(in oklab, var(--background) 88%, transparent), transparent 62%), radial-gradient(ellipse at 50% 12%, color-mix(in oklab, var(--background) 68%, transparent), transparent 58%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 84%, transparent) 0%, color-mix(in oklab, var(--background) 62%, transparent) 45%, color-mix(in oklab, var(--background) 94%, transparent) 100%); -webkit-mask-image: linear-gradient(to right, #000 42%, rgba(0,0,0,.42) 100%); mask-image: linear-gradient(to right, #000 42%, rgba(0,0,0,.42) 100%); }
+@keyframes hero-photo-settle { from { transform: translateX(11%) scale(1.3); } to { transform: translateX(9%) scale(1.24); } }
 .hero-heading { position: relative; padding-top: 28px; }
 .home-grid { min-height: 0; max-width: 1120px; padding-top: 42px; }
 .hero-name { font-size: clamp(4.5rem, 7.4vw, 5.25rem); line-height: 1.02; text-wrap: balance; }
@@ -147,39 +147,20 @@ body { font-family: var(--font-sans); }
 #home p.text-muted-foreground { font-size: 14px; line-height: 1.85; }
 .hero-stats p:first-child { font-size: 20px; }
 .hero-photo-column { min-width: 0; }
-.workflow-photo-stage { --cube-size: clamp(170px, 18vw, 210px); --cube-depth: calc(var(--cube-size) / 2); max-width: 320px; min-height: 320px; padding-bottom: 70px; }
-.workflow-cube-wrap { width: var(--cube-size); height: var(--cube-size); }
-.workflow-photo-trigger { position: relative; display: block; width: var(--cube-size); height: var(--cube-size); padding: 0; border-radius: 14px; background: transparent; cursor: grab; touch-action: none; user-select: none; transition: transform .3s; }
-.workflow-photo-trigger:hover { background: transparent; transform: translateY(-8px); }
-.workflow-photo-trigger:active { cursor: grabbing; transform: scale(.99); }
-.workflow-photo-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
-.workflow-cube-scene { display: block; position: relative; width: 100%; height: 100%; perspective: 1100px; }
-.workflow-cube { position: absolute; inset: 0; display: block; transform: rotateX(-7deg); transform-style: preserve-3d; will-change: transform; }
-.workflow-photo-trigger:active .workflow-cube { transition: none; }
-.workflow-cube-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border: 2px solid color-mix(in oklab, var(--primary) 70%, var(--border)); border-radius: 14px; backface-visibility: hidden; background: var(--card); box-shadow: var(--shadow-lift); }
-.workflow-cube-front { padding: 0; }
-.workflow-portrait { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 62% 42%; transform: scale(1.02); }
-.workflow-cube-name { position: absolute; inset-inline: 0; bottom: 0; padding: 46px 20px 20px; background: linear-gradient(to top, color-mix(in oklab, var(--background) 96%, transparent), transparent); text-align: left; }
-.workflow-cube-name span { display: block; color: var(--primary); font-family: "IBM Plex Mono", monospace; font-size: 10px; text-transform: uppercase; }
-.workflow-cube-name strong { display: block; margin-top: 3px; color: var(--foreground); font-size: 22px; line-height: 1.25; }
-.workflow-cube-detail { gap: 14px; padding: 34px; background: color-mix(in oklab, var(--card) 90%, var(--primary)); text-align: center; }
-.workflow-cube-icon { width: 44px; height: 44px; color: var(--primary); }
-.workflow-cube-kicker { color: var(--primary); font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; }
-.workflow-cube-detail strong { max-width: 250px; font-size: 14px; line-height: 1.3; }
-.workflow-cube-action { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: 12px; }
-.workflow-cube-action svg { width: 14px; height: 14px; }
-.workflow-cube-arrow { position: absolute; top: 50%; z-index: 5; display: grid; place-items: center; width: 36px; height: 36px; translate: 0 -50%; border: 1px solid var(--border); border-radius: 50%; background: color-mix(in oklab, var(--card) 88%, transparent); color: var(--foreground); backdrop-filter: blur(8px); transition: border-color .2s, color .2s, transform .2s; }
-.workflow-cube-arrow:hover { border-color: var(--primary); color: var(--primary); transform: scale(1.08); }
-.workflow-cube-arrow svg { width: 18px; height: 18px; }
-.workflow-cube-previous { left: -54px; }
-.workflow-cube-next { right: -54px; }
-.lightning-badge { position: absolute; top: -16px; right: -16px; z-index: 6; display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid var(--card); border-radius: 50%; background: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-soft); pointer-events: none; }
-.lightning-badge svg { width: 23px; height: 23px; }
-.workflow-cube-count { position: absolute; top: -31px; left: 50%; translate: -50% 0; color: var(--muted-foreground); font-family: "IBM Plex Mono", monospace; font-size: 11px; }
-.workflow-photo-trigger > .ripple { z-index: 10; }
+.workflow-photo-stage { --orb-size: clamp(180px, 19vw, 230px); max-width: 340px; min-height: 320px; padding-bottom: 70px; }
+.workflow-orb-wrap { position: relative; width: var(--orb-size); height: var(--orb-size); animation: orb-float 7s ease-in-out infinite; }
+@keyframes orb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.workflow-orb-trigger { position: relative; display: block; width: var(--orb-size); height: var(--orb-size); padding: 0; overflow: hidden; border: 2px solid color-mix(in oklab, var(--primary) 55%, var(--border)); border-radius: 50%; background: transparent; cursor: pointer; box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 10%, transparent), 0 22px 50px -20px color-mix(in oklab, var(--primary) 60%, transparent); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s; }
+.workflow-orb-trigger:hover { background: transparent; transform: translateY(-8px) scale(1.03); border-color: color-mix(in oklab, var(--primary) 85%, var(--border)); box-shadow: 0 0 0 8px color-mix(in oklab, var(--primary) 14%, transparent), 0 30px 62px -22px color-mix(in oklab, var(--primary) 72%, transparent); }
+.workflow-orb-trigger:active { transform: scale(.985); }
+.workflow-orb-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
+.workflow-orb-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 32%; transform: scale(1.05); }
+.workflow-orb-trigger::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 22%, color-mix(in oklab, var(--card) 40%, transparent), transparent 44%), radial-gradient(circle at 74% 84%, color-mix(in oklab, var(--primary) 32%, transparent), transparent 58%); pointer-events: none; }
+.lightning-badge { position: absolute; top: -14px; right: -14px; z-index: 6; display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid var(--card); border-radius: 50%; background: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-soft); pointer-events: none; }
+.lightning-badge svg { width: 21px; height: 21px; }
+.workflow-orb-trigger > .ripple { z-index: 10; }
 .workflow-prompt { position: absolute; bottom: 48px; left: 50%; z-index: 7; translate: -50% 0; display: flex; align-items: center; justify-content: center; gap: 8px; width: max-content; max-width: 110%; padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); font-size: 12px; box-shadow: var(--shadow-lift); pointer-events: none; }
 .workflow-prompt svg { color: var(--primary); }
-.workflow-drag-hint { position: absolute; bottom: 9px; left: 50%; translate: -50% 0; width: max-content; color: var(--muted-foreground); font-family: "IBM Plex Mono", monospace; font-size: 10px; }
 .workflow-dialog { box-shadow: var(--shadow-lift); }
 .workflow-popup-steps { margin: 0; list-style: none; }
 .workflow-popup-steps li { position: relative; display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 20px; transition: border-color .3s, background .3s; }
@@ -222,18 +203,14 @@ body { font-family: var(--font-sans); }
 }
 @media (max-width: 767px) {
   .home-section { padding-top: 105px; }
-  .hero-photo-background img { object-position: 50% 42%; animation: none; transform: none; }
+  .hero-photo-background img { object-position: 44% 42%; animation: none; transform: none; }
   .hero-photo-background::after { background: radial-gradient(ellipse at 50% 18%, color-mix(in oklab, var(--background) 72%, transparent), transparent 64%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 78%, transparent) 0%, color-mix(in oklab, var(--background) 70%, transparent) 45%, color-mix(in oklab, var(--background) 95%, transparent) 100%); }
   .hero-heading { padding-top: 16px; }
   .home-grid { gap: 24px; padding-top: 32px; }
   .hero-name { font-size: clamp(2.6rem, 11vw, 3.4rem); }
   .hero-role { font-size: 17px; }
-  .workflow-photo-stage { --cube-size: min(48vw, 180px); max-width: 300px; min-height: 290px; }
-  .workflow-cube-previous { left: -40px; }
-  .workflow-cube-next { right: -40px; }
-  .workflow-cube-detail { padding: 24px; }
+  .workflow-photo-stage { --orb-size: min(52vw, 190px); max-width: 300px; min-height: 290px; }
   .workflow-prompt { bottom: 39px; font-size: 11px; padding: 9px 12px; }
-  .workflow-drag-hint { bottom: 1px; }
   .portfolio-site section:not(#home) { padding-top: 96px; padding-bottom: 48px; }
   .section-heading h2, #about h2 { font-size: 28px; }
   .home-grid > .hero-photo-column { margin-top: 16px; }
@@ -242,14 +219,9 @@ body { font-family: var(--font-sans); }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .floaty, .ripple { animation: none; }
-  .workflow-cube { transition: none; }
-  .hero-photo-background img { animation: none; transform: none; }
+  .workflow-orb-wrap { animation: none; }
+  .hero-photo-background img { animation: none; transform: translateX(9%) scale(1.24); }
   .portfolio-site * { transition-duration: 0s; }
 }
 
-.workflow-cube-detail strong { max-width: 85%; }
-.workflow-cube-icon { width: 26px; height: 26px; }
-.workflow-cube-name { padding: 30px 12px 12px; }
-.workflow-cube-name strong { font-size: 15px; }
-.workflow-cube-action { font-size: 10px; }
-.workflow-cube-detail { padding: 12px; text-align: center; }
+
