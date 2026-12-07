@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowRight, Bell, Bot, Check, ChevronLeft, ChevronRight, Mail, Workflow, Zap } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { ArrowRight, Bell, Bot, Check, Mail, Workflow, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import portrait from "@/assets/nikki_reference_portrait.jpg.asset.json";
@@ -21,12 +21,13 @@ const cubeFaces = [
 export function WorkflowTrigger({ onRipple }: { onRipple: (event: MouseEvent<HTMLElement>) => void }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
-  const [turn, setTurn] = useState(0);
+  const [activeFace, setActiveFace] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [dragOffset, setDragOffset] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const drag = useRef({ startX: 0, delta: 0, moved: false });
+  const cubeRef = useRef<HTMLSpanElement>(null);
+  // Free-rotation physics: angle/tilt follow the pointer, then inertia decays and a spring settles on the nearest face.
+  const phys = useRef({ angle: 0, tilt: -7, vel: 0, tiltVel: 0, target: 0, lastX: 0, lastY: 0, startX: 0, startY: 0, moved: false, dragging: false });
   const suppressClick = useRef(false);
 
   useEffect(() => {
@@ -44,33 +45,63 @@ export function WorkflowTrigger({ onRipple }: { onRipple: (event: MouseEvent<HTM
   }, [open, step]);
 
   useEffect(() => {
+    let frame = 0;
+    const tick = () => {
+      const p = phys.current;
+      if (!p.dragging) {
+        if (Math.abs(p.vel) > 0.25) {
+          p.angle += p.vel;
+          p.vel *= 0.94;
+          p.target = Math.round(p.angle / 90) * 90;
+        } else {
+          p.vel = 0;
+          p.angle += (p.target - p.angle) * (reduceMotion ? 1 : 0.1);
+        }
+        p.tilt += (-7 - p.tilt) * 0.1;
+      }
+      if (cubeRef.current) cubeRef.current.style.transform = `rotateX(${p.tilt}deg) rotateY(${p.angle}deg)`;
+      const face = ((Math.round(-p.angle / 90) % 4) + 4) % 4;
+      setActiveFace((prev) => (prev === face ? prev : face));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [reduceMotion]);
+
+  useEffect(() => {
     if (open || hovered || dragging || reduceMotion) return;
-    const timer = window.setInterval(() => setTurn((value) => value + 1), 4200);
+    const timer = window.setInterval(() => { phys.current.target -= 90; }, 4200);
     return () => window.clearInterval(timer);
   }, [open, hovered, dragging, reduceMotion]);
 
-  const activeFace = ((turn % cubeFaces.length) + cubeFaces.length) % cubeFaces.length;
+  const rotateBy = (faces: number) => { const p = phys.current; p.vel = 0; p.target = Math.round(p.angle / 90) * 90 - faces * 90; };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0) return;
-    drag.current = { startX: event.clientX, delta: 0, moved: false };
+    const p = phys.current;
+    Object.assign(p, { startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false, dragging: true, vel: 0 });
     setDragging(true);
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (!dragging) return;
-    const delta = event.clientX - drag.current.startX;
-    drag.current.delta = delta;
-    if (Math.abs(delta) > 6) drag.current.moved = true;
-    setDragOffset(delta * 0.45);
+    const p = phys.current;
+    if (!p.dragging) return;
+    const dx = event.clientX - p.lastX;
+    const dy = event.clientY - p.lastY;
+    p.lastX = event.clientX; p.lastY = event.clientY;
+    if (Math.abs(event.clientX - p.startX) > 6 || Math.abs(event.clientY - p.startY) > 6) p.moved = true;
+    p.angle += dx * 0.6;
+    p.vel = p.vel * 0.5 + dx * 0.6 * 0.5;
+    p.tilt = Math.max(-28, Math.min(20, p.tilt - dy * 0.3));
   };
 
   const finishDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (!dragging) return;
+    const p = phys.current;
+    if (!p.dragging) return;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-    if (Math.abs(drag.current.delta) > 32) setTurn((value) => value + (drag.current.delta < 0 ? 1 : -1));
-    setDragOffset(0);
+    p.dragging = false;
+    p.target = Math.round(p.angle / 90) * 90;
     setDragging(false);
   };
 
@@ -86,7 +117,7 @@ export function WorkflowTrigger({ onRipple }: { onRipple: (event: MouseEvent<HTM
             <Button
               variant="ghost"
               className="workflow-photo-trigger"
-              aria-label="Open Nikki's four-step workflow. Drag or use the arrows to rotate the cube."
+              aria-label="Open Nikki's four-step workflow. Drag to rotate the cube."
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={finishDrag}
@@ -94,15 +125,15 @@ export function WorkflowTrigger({ onRipple }: { onRipple: (event: MouseEvent<HTM
               onKeyDown={(event) => {
                 if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
                   event.preventDefault();
-                  setTurn((value) => value + (event.key === "ArrowRight" ? 1 : -1));
+                  rotateBy(event.key === "ArrowRight" ? 1 : -1);
                 }
               }}
               onClickCapture={(event) => {
-                if (drag.current.moved) {
+                if (phys.current.moved) {
                   event.preventDefault();
                   event.stopPropagation();
                   suppressClick.current = true;
-                  drag.current.moved = false;
+                  phys.current.moved = false;
                 }
               }}
               onClick={(event) => {
@@ -114,8 +145,8 @@ export function WorkflowTrigger({ onRipple }: { onRipple: (event: MouseEvent<HTM
               <span className="workflow-cube-scene" aria-hidden="true">
                 <span
                   className="workflow-cube"
+                  ref={cubeRef}
                   data-face={activeFace}
-                  style={{ "--cube-rotation": `${-turn * 90 + dragOffset}deg` } as CSSProperties}
                 >
                   {cubeFaces.map((face, index) => {
                     const Icon = face.icon;
@@ -146,17 +177,11 @@ export function WorkflowTrigger({ onRipple }: { onRipple: (event: MouseEvent<HTM
             </Button>
           </DialogTrigger>
 
-          <button type="button" className="workflow-cube-arrow workflow-cube-previous" aria-label="Show previous cube side" onClick={() => setTurn((value) => value - 1)}>
-            <ChevronLeft />
-          </button>
-          <button type="button" className="workflow-cube-arrow workflow-cube-next" aria-label="Show next cube side" onClick={() => setTurn((value) => value + 1)}>
-            <ChevronRight />
-          </button>
           <span className="lightning-badge" aria-hidden="true"><Zap /></span>
           <span className="workflow-cube-count" aria-hidden="true">{activeFace + 1} / {cubeFaces.length}</span>
         </div>
         <span className="workflow-prompt floaty"><Zap aria-hidden="true" /> Click to see how we work</span>
-        <span className="workflow-drag-hint" aria-hidden="true">Drag or use arrows to rotate</span>
+        <span className="workflow-drag-hint" aria-hidden="true">Drag or swipe to rotate</span>
       </div>
 
       <DialogContent className="workflow-dialog max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-lg bg-card p-6 sm:p-8">
