@@ -417,42 +417,40 @@ function Index() {
         <div className="hero-photo-background" aria-hidden="true">
           <img src={heroBackground.url} alt="" fetchPriority="high" />
         </div>
-        <div className="hero-heading mx-auto max-w-6xl px-6 text-center">
-          <Reveal><p className="text-lg text-muted-foreground">Hi, I'm</p></Reveal>
-          <Reveal delay={100}><h1 className="hero-name mt-2 font-bold text-primary">Nikki B. Bassit</h1></Reveal>
-        </div>
-        <div className="home-grid mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 text-center">
-          <div className="flex flex-col items-center">
+        <div className="home-grid mx-auto grid w-full grid-cols-1 gap-8 px-6 text-left lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-12">
+          <Reveal delay={300} className="hero-photo-column order-1 flex w-full justify-end lg:order-2">
+            <WorkflowTrigger onRipple={ripple} />
+          </Reveal>
+          <div className="hero-copy order-2 w-full max-w-[560px] lg:order-1">
+            <Reveal><p className="text-lg text-muted-foreground">Hi, I'm</p></Reveal>
+            <Reveal delay={100}><h1 className="hero-name mt-2 font-bold text-primary">Nikki B. Bassit</h1></Reveal>
             <Reveal delay={200}>
               <p className="hero-role mt-4 font-semibold text-foreground">Operations VA & Workflow Automation Specialist</p>
             </Reveal>
             <Reveal delay={300}>
-              <p className="mx-auto mt-5 max-w-lg text-muted-foreground">I streamline daily business operations and build no-code automations with Zapier, Make, n8n and GoHighLevel — powered by AI like Claude — so you can stop doing busywork and focus on growth.</p>
+              <p className="mt-5 max-w-lg text-muted-foreground">I streamline daily business operations and build no-code automations with Zapier, Make, n8n and GoHighLevel — powered by AI like Claude — so you can stop doing busywork and focus on growth.</p>
             </Reveal>
             <Reveal delay={400}>
-              <div className="mt-6 flex justify-center gap-3">
+              <div className="mt-6 flex justify-start gap-3">
                 {[Linkedin, Facebook, Instagram, Mail].map((I, i) => (
                   <a key={i} href={i === 3 ? "mailto:nikkibassit018@gmail.com" : "#contact"} className="grid h-10 w-10 place-items-center rounded-full border border-border text-muted-foreground transition-all hover:-translate-y-1 hover:border-primary hover:text-primary"><I className="h-4 w-4" /></a>
                 ))}
               </div>
             </Reveal>
             <Reveal delay={500}>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <div className="mt-8 flex flex-wrap justify-start gap-4">
                 <Btn href="#contact">Hire Me <ArrowRight className="h-4 w-4" /></Btn>
                 <Btn href="#portfolio" outline><Download className="h-4 w-4" /> View My Work</Btn>
               </div>
             </Reveal>
             <Reveal delay={600}>
-              <div className="hero-stats mx-auto mt-8 grid w-full max-w-md grid-cols-3 divide-x divide-border py-4">
+              <div className="hero-stats mt-8 grid w-full max-w-md grid-cols-3 divide-x divide-border py-4 text-left">
                 {[["2+", "Roles"], ["15+", "Tools"], ["100%", "Data Accuracy"]].map(([n, l]) => (
                   <div key={l} className="px-3"><p className="text-xl font-bold text-primary">{n}</p><p className="text-xs font-medium">{l}</p></div>
                 ))}
               </div>
             </Reveal>
           </div>
-          <Reveal delay={300} className="hero-photo-column w-full">
-            <WorkflowTrigger onRipple={ripple} />
-          </Reveal>
         </div>
       </section>
 

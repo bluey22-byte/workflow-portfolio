@@ -1,8 +1,6 @@
-# Hero and background update
-- [x] Center and enlarge the name above the hero’s two-column content.
-- [x] Remove glitch bars and air trails; retain a cursor-reactive grid.
-- [x] Replace the circular photo with an automatic, draggable 3D workflow cube.
-- [x] Verify cube rotation, drag/arrows, workflow popup, mobile layout, and reduced motion.
-- [ ] Add a full-bleed monochrome Hero photograph with emerald accents and readability scrims.
-- [ ] Verify Hero readability, cube interaction, mobile layout, and the grid outside the Hero.
-- [ ] Replace the temporary portrait with the uploaded café photo.
+# Hero layout update
+- [x] Add the full-bleed café photograph and circular profile orb.
+- [x] Move all Hero copy into a left-aligned column no wider than 560px.
+- [x] Place the orb at the top right and stack it above the copy on mobile.
+- [x] Use a dark-left, clear-right directional photograph overlay.
+- [x] Verify desktop and mobile placement, readability, and the workflow popup.

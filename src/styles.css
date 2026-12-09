@@ -136,17 +136,18 @@ body { font-family: var(--font-sans); }
 .site-navigation .portfolio-cta { background: var(--foreground); color: var(--card); padding: 9px 18px; font-size: 12px; }
 .home-section { padding-bottom: 48px; background: var(--background); isolation: isolate; overflow: hidden; }
 .hero-photo-background { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.hero-photo-background img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; filter: grayscale(1) contrast(1.14) brightness(.8); transform: translateX(9%) scale(1.24); animation: hero-photo-settle 12s cubic-bezier(.2,.7,.2,1) both; }
+.hero-photo-background img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; filter: grayscale(1) contrast(1.1) brightness(.9); transform: translateX(9%) scale(1.24); animation: hero-photo-settle 12s cubic-bezier(.2,.7,.2,1) both; }
 .hero-photo-background::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 48%, color-mix(in oklab, var(--primary) 42%, transparent), transparent 48%), linear-gradient(115deg, transparent 28%, color-mix(in oklab, var(--primary) 16%, transparent) 68%, transparent); mix-blend-mode: color; }
-.hero-photo-background::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 24% 54%, color-mix(in oklab, var(--background) 88%, transparent), transparent 62%), radial-gradient(ellipse at 50% 12%, color-mix(in oklab, var(--background) 68%, transparent), transparent 58%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 84%, transparent) 0%, color-mix(in oklab, var(--background) 62%, transparent) 45%, color-mix(in oklab, var(--background) 94%, transparent) 100%); -webkit-mask-image: linear-gradient(to right, #000 42%, rgba(0,0,0,.42) 100%); mask-image: linear-gradient(to right, #000 42%, rgba(0,0,0,.42) 100%); }
+.hero-photo-background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklab, var(--background) 98%, transparent) 0%, color-mix(in oklab, var(--background) 94%, transparent) 28%, color-mix(in oklab, var(--background) 72%, transparent) 46%, color-mix(in oklab, var(--background) 28%, transparent) 64%, transparent 80%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 42%, transparent) 0%, transparent 24%, transparent 68%, color-mix(in oklab, var(--background) 90%, transparent) 100%); }
 @keyframes hero-photo-settle { from { transform: translateX(11%) scale(1.3); } to { transform: translateX(9%) scale(1.24); } }
-.hero-heading { position: relative; padding-top: 28px; }
-.home-grid { min-height: 0; max-width: 1120px; padding-top: 42px; }
-.hero-name { font-size: clamp(4.5rem, 7.4vw, 5.25rem); line-height: 1.02; text-wrap: balance; }
+.home-grid { min-height: 0; padding-top: 42px; }
+.hero-copy { min-width: 0; }
+.hero-name { font-size: clamp(3.25rem, 5.4vw, 4.75rem); line-height: 1.02; text-wrap: balance; }
 .hero-role { font-size: 18px; line-height: 1.6; }
 #home p.text-muted-foreground { font-size: 14px; line-height: 1.85; }
 .hero-stats p:first-child { font-size: 20px; }
-.hero-photo-column { min-width: 0; }
+.hero-photo-column { min-width: 0; align-self: start; }
+.hero-photo-column .workflow-photo-stage { width: var(--orb-size); max-width: var(--orb-size); margin-left: auto; margin-right: 0; }
 .workflow-photo-stage { --orb-size: clamp(180px, 19vw, 230px); max-width: 340px; min-height: 320px; padding-bottom: 70px; }
 .workflow-orb-wrap { position: relative; width: var(--orb-size); height: var(--orb-size); animation: orb-float 7s ease-in-out infinite; }
 @keyframes orb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
@@ -203,10 +204,9 @@ body { font-family: var(--font-sans); }
 }
 @media (max-width: 767px) {
   .home-section { padding-top: 105px; }
-  .hero-photo-background img { object-position: 44% 42%; animation: none; transform: none; }
-  .hero-photo-background::after { background: radial-gradient(ellipse at 50% 18%, color-mix(in oklab, var(--background) 72%, transparent), transparent 64%), linear-gradient(to bottom, color-mix(in oklab, var(--background) 78%, transparent) 0%, color-mix(in oklab, var(--background) 70%, transparent) 45%, color-mix(in oklab, var(--background) 95%, transparent) 100%); }
-  .hero-heading { padding-top: 16px; }
-  .home-grid { gap: 24px; padding-top: 32px; }
+  .hero-photo-background img { object-position: 58% 42%; animation: none; transform: none; }
+  .hero-photo-background::after { background: linear-gradient(180deg, color-mix(in oklab, var(--background) 35%, transparent) 0%, color-mix(in oklab, var(--background) 58%, transparent) 28%, color-mix(in oklab, var(--background) 88%, transparent) 62%, color-mix(in oklab, var(--background) 97%, transparent) 100%); }
+  .home-grid { gap: 24px; padding-top: 24px; }
   .hero-name { font-size: clamp(2.6rem, 11vw, 3.4rem); }
   .hero-role { font-size: 17px; }
   .workflow-photo-stage { --orb-size: min(52vw, 190px); max-width: 300px; min-height: 290px; }
