@@ -417,11 +417,8 @@ function Index() {
         <div className="hero-photo-background" aria-hidden="true">
           <img src={heroBackground.url} alt="" fetchPriority="high" />
         </div>
-        <div className="home-grid mx-auto grid w-full grid-cols-1 gap-8 px-6 text-left lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-12">
-          <Reveal delay={300} className="hero-photo-column order-1 flex w-full justify-end lg:order-2">
-            <WorkflowTrigger onRipple={ripple} />
-          </Reveal>
-          <div className="hero-copy order-2 w-full max-w-[560px] lg:order-1">
+        <div className="home-grid mx-auto w-full px-6 text-left">
+          <div className="hero-copy w-full max-w-[560px]">
             <Reveal><p className="text-lg text-muted-foreground">Hi, I'm</p></Reveal>
             <Reveal delay={100}><h1 className="hero-name mt-2 font-bold text-primary">Nikki B. Bassit</h1></Reveal>
             <Reveal delay={200}>
@@ -456,18 +453,23 @@ function Index() {
 
       {/* About */}
       <section id="about" className="py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2">
-          <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">About me</p>
-            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Turning busywork into smooth, automated systems</h2>
+        <div className="about-grid mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.15fr)]">
+          <Reveal className="about-photo-column relative flex justify-center">
+            <WorkflowTrigger onRipple={ripple} />
           </Reveal>
-          <Reveal delay={150}>
-            <p className="text-muted-foreground">I'm a Business Administration undergraduate turned Operations Virtual Assistant and Workflow Automation Specialist. I streamline daily business operations, manage client communications and build no-code automations with Zapier, Make and n8n.</p>
-            <p className="mt-4 text-muted-foreground">I set up and manage <span className="text-foreground">GoHighLevel</span> pipelines, funnels and nurture workflows, and I use <span className="text-foreground">Claude</span> and other AI tools to work faster and smarter. Organized, proactive and detail-oriented — I'm ready to bring strong operational and technical support to your remote team.</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {["Organized", "Proactive", "Fast Learner", "Detail-Oriented", "Clear Communicator"].map((t) => <span key={t} className="rounded-full bg-primary/15 px-3 py-1 text-xs font-medium text-primary">{t}</span>)}
-            </div>
-          </Reveal>
+          <div>
+            <Reveal>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">About me</p>
+              <h2 className="mt-3 text-3xl font-bold md:text-4xl">Turning busywork into smooth, automated systems</h2>
+            </Reveal>
+            <Reveal delay={150}>
+              <p className="mt-5 text-muted-foreground">I'm a Business Administration undergraduate turned Operations Virtual Assistant and Workflow Automation Specialist. I streamline daily business operations, manage client communications and build no-code automations with Zapier, Make and n8n.</p>
+              <p className="mt-4 text-muted-foreground">I set up and manage <span className="text-foreground">GoHighLevel</span> pipelines, funnels and nurture workflows, and I use <span className="text-foreground">Claude</span> and other AI tools to work faster and smarter. Organized, proactive and detail-oriented — I'm ready to bring strong operational and technical support to your remote team.</p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {["Organized", "Proactive", "Fast Learner", "Detail-Oriented", "Clear Communicator"].map((t) => <span key={t} className="rounded-full bg-primary/15 px-3 py-1 text-xs font-medium text-primary">{t}</span>)}
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
