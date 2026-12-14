@@ -225,9 +225,9 @@ const works: Work[] = [
 const filters = ["All", "Zapier", "Make", "n8n", "GoHighLevel"] as const;
 
 const testimonials = [
-  { q: "Nikki took our messy admin and turned it into systems that run themselves. Our follow-ups never slip anymore.", n: "Gym Owner", r: "Fitness Business" },
+  { q: "Nikki took our messy admin and turned it into systems that run themselves. Our follow-ups never slip anymore.", n: "Ronnie B.", r: "Fitness Business" },
   { q: "Our GoHighLevel setup finally works the way we imagined — pipelines, reminders, all of it. Fast and detail-oriented.", n: "Agency Founder", r: "Marketing Agency" },
-  { q: "Reliable, proactive and quick to learn any tool. Onboarding new clients is now a one-click process.", n: "Small Business Owner", r: "Consulting" },
+  { q: "Reliable, proactive and quick to learn any tool. Onboarding new clients is now a one-click process.", n: "Liezel A.", r: "Consulting" },
   { q: "Nikki took over our candidate tracking and new-hire onboarding, and not one follow-up slipped. Interview scheduling used to eat my whole week — now it just happens.", n: "Thania L.", r: "HR Manager" },
 ];
 
