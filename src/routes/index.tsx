@@ -3,6 +3,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { WorkflowTrigger } from "@/components/workflow-trigger";
 import { GlitchBackground } from "@/components/glitch-background";
+import { CursorTrail } from "@/components/cursor-trail";
 import heroBackground from "@/assets/nikki_cafe_hero.jpg.asset.json";
 import zapierFormsLeads from "@/assets/zapier_forms_leads.png.asset.json";
 import zapierLeadEnrichment from "@/assets/zapier_lead_enrichment.png.asset.json";
@@ -391,6 +392,7 @@ function Index() {
   return (
     <div className="portfolio-site min-h-screen overflow-x-hidden bg-background text-foreground">
       <GlitchBackground />
+      <CursorTrail />
       <div className="fixed left-0 top-0 z-[60] h-0.5 bg-primary transition-[width]" style={{ width: `${progress}%` }} />
       <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/85 py-3 shadow-lg backdrop-blur-md" : "py-5"}`}>
         <div className="site-navigation flex w-full items-center justify-between px-6">

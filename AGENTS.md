@@ -32,3 +32,4 @@ use the editor.
 - Keep the portfolio’s shared visual treatment in `src/styles.css` and use semantic tokens; this makes theme changes consistent without changing its content or interactions.
 - Keep the hero photo and its four-step workflow dialog together in `WorkflowTrigger`, using the shared dialog primitives; this preserves focus management and interaction when the layout changes.
 - Render the page background as the fixed canvas in `GlitchBackground` behind content (z-index -1), honouring reduced motion; keeps the effect isolated from page sections.
+- Keep the mouse trail in `CursorTrail`, with its color token in shared styles; disable it on mobile, coarse pointers and reduced motion, and stop idle frames so decoration never impedes interactions or performance.
